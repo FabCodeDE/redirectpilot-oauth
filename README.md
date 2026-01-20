@@ -4,6 +4,10 @@ Chrome Extension (Manifest V3) for local development. It redirects OAuth
 callback navigations from QA domains to local callback URLs.
 
 ## Install
+### Chrome Web Store
+- Install via: `https://chromewebstore.google.com/detail/redirectpilot-oauth/PLACEHOLDER`
+
+### Local development
 1. Open `chrome://extensions`.
 2. Enable Developer mode.
 3. Click "Load unpacked" and select this folder.

@@ -2,15 +2,27 @@
   "manifest_version": 3,
   "name": "RedirectPilot: OAuth",
   "version": "1.0.0",
-  "description": "Redirect OAuth callback navigation from QA domains to local URLs.",
+  "description": "Redirect OAuth callback navigation from domains to local URLs.",
   "permissions": ["storage", "declarativeNetRequest"],
   "host_permissions": ["<all_urls>"],
   "action": {
     "default_title": "RedirectPilot: OAuth",
-    "default_popup": "popup.html"
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon.png",
+      "32": "icon.png",
+      "48": "icon.png",
+      "128": "icon.png"
+    }
   },
   "options_page": "options.html",
   "background": {
     "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icon.png",
+    "32": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
   }
 }
