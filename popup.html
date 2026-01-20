@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RedirectPilot: OAuth</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="title">RedirectPilot: OAuth</header>
+
+      <label class="toggle-row">
+        <span>Enabled</span>
+        <input id="globalToggle" type="checkbox" />
+      </label>
+
+      <section class="section">
+        <div class="section-title">Rules</div>
+        <div id="rulesList" class="rules"></div>
+        <div id="emptyState" class="muted">No rules yet.</div>
+      </section>
+
+      <button id="openSettings" class="primary" type="button">Settings</button>
+      <div id="popupError" class="error" role="alert"></div>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
