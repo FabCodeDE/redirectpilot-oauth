@@ -5,7 +5,7 @@ callback navigations from QA domains to local callback URLs.
 
 ## Install
 ### Chrome Web Store
-- Install via: `https://chromewebstore.google.com/detail/redirectpilot-oauth/PLACEHOLDER`
+- Install via: `https://chromewebstore.google.com/detail/redirectpilot-oauth/mfmnldjfnnjepbainfinklegkofnobhn`
 
 ### Local development
 1. Open `chrome://extensions`.
