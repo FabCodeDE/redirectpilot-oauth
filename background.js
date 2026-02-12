@@ -1,6 +1,20 @@
 const STORAGE_KEY = "cfg";
 const DEFAULT_CFG = { enabled: true, rules: [] };
 const ALLOW_HTTP = true;
+const DISABLED_BADGE_TEXT = "OFF";
+const DISABLED_BADGE_COLOR = "#6b7280";
+
+function updateActionState(cfg) {
+  if (cfg.enabled) {
+    chrome.action.setBadgeText({ text: "" });
+    chrome.action.setTitle({ title: "RedirectPilot: OAuth" });
+    return;
+  }
+
+  chrome.action.setBadgeBackgroundColor({ color: DISABLED_BADGE_COLOR });
+  chrome.action.setBadgeText({ text: DISABLED_BADGE_TEXT });
+  chrome.action.setTitle({ title: "RedirectPilot: OAuth (disabled)" });
+}
 
 function escapeRegex(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -116,6 +130,7 @@ function rebuildDynamicRules() {
   chrome.storage.sync.get(STORAGE_KEY, (result) => {
     const cfg = normalizeCfg(result[STORAGE_KEY]);
     const addRules = buildDynamicRules(cfg);
+    updateActionState(cfg);
 
     chrome.declarativeNetRequest.getDynamicRules((existingRules) => {
       const removeRuleIds = existingRules.map((rule) => rule.id);
